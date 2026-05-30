@@ -1,0 +1,97 @@
+﻿@page
+@model StudentManagementSystem.Pages.IndexModel
+<style>
+    .form-container { 
+        border: 1px solid #ccc; 
+        padding: 20px; 
+        margin-bottom: 20px; 
+        background: #f9f0ff;
+    }
+    input { 
+        width: 100%; 
+        padding: 8px; 
+        margin: 5px 0 15px 0; 
+        border: 1px solid #ddd;
+    }
+    button { 
+        background: #9C27B0; 
+        color: white; 
+        padding: 10px 25px; 
+        border: none; 
+        cursor: pointer;
+    }
+    table { 
+        width: 100%; 
+        border-collapse: collapse; 
+    }
+    th { 
+        background: #9C27B0; 
+        color: white; 
+        padding: 12px; 
+        text-align: left;
+    }
+    td { 
+        border: 1px solid #ddd; 
+        padding: 10px; 
+    }
+</style>
+
+<h2>Student Management System</h2>
+
+<div class="form-container">
+    <h3>Add New Student</h3>
+    <form method="post">
+        Id: <input asp-for="Student.Id" placeholder="Enter Id"  />
+        Roll No: <input asp-for="Student.RollNo" placeholder="Enter Roll No"  />
+        Name: <input asp-for="Student.Name" placeholder="Enter Name"  />
+        Age: <input asp-for="Student.Age" placeholder="Enter Age"  />
+        Course: <input asp-for="Student.Course" placeholder="Enter Course"  />
+        Email: <input asp-for="Student.Email" placeholder="Enter Email"  />
+        <button type="submit">Save Student</button>
+    </form>
+    </div>
+
+    <h3>Student List</h3>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Email</th>
+            <th>Action</th>
+            </tr>
+            @if (Model.Students.Count == 0)
+            {
+                <tr><td colspan="7" style="text-align:center;">No Student added yet</td></tr>
+            }
+            else
+            {
+                @foreach (var s in Model.Students)
+                {
+    
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.RollNo</td>
+            <td>@s.Name</td>
+            <td>@s.Age</td>
+            <td>@s.Course</td>
+            <td>@s.Email</td>
+            <td>Delete</td>
+         </tr/>
+            }
+            }
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
